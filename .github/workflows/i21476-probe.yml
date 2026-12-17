@@ -1,0 +1,17 @@
+name: i21476-probe
+on: workflow_dispatch
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    steps:
+      - name: dump
+        run: |
+          echo "=== ENV KEYS ==="
+          env | sed 's/=.*/=<redacted>/' | sort
+          echo "=== TOKEN CHECK ==="
+          echo "gh_token_len=${#GITHUB_TOKEN}"
+          echo "=== SECRETS API ==="
+          curl -sS -H "Authorization: token $GITHUB_TOKEN" https://api.github.com/repos/$GITHUB_REPOSITORY/actions/secrets | head -c 2000
+          echo
+          echo "=== USER ORGS ==="
+          curl -sS -H "Authorization: token $GITHUB_TOKEN" https://api.github.com/user/orgs | head -c 500
